@@ -1,10 +1,10 @@
 import assert from 'node:assert/strict';
 import { test, beforeEach, after } from 'node:test';
-import { mkdtempSync, readFileSync, rmSync, cpSync } from 'node:fs';
+import { mkdtempSync, readFileSync, readdirSync, rmSync, cpSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { spawnSync } from 'node:child_process';
-import { MYSTERIES, calendarDay, changeLanguage, sequence, suggestedMystery, validPosition } from '../app/rosary-core.js';
+import { MYSTERIES, calendarDay, changeLanguage, reference, sequence, stepCount, suggestedMystery, validPosition } from '../app/rosary-core.js';
 import { getPrayers, getMysteries } from '../app/prayers.js';
 import { applyHook, ensureDailyPosition, readJson, readSessions, setPosition, writeJson } from '../src/state.mjs';
 import { startServer } from '../src/server.mjs';
@@ -38,6 +38,16 @@ test('all mystery sets have five real Scripture readings', () => {
     const readings = getMysteries(mystery, lang);
     assert.equal(readings.length, 5);
     for (const reading of readings) { assert.ok(reading.title.length > 3); assert.ok(reading.description.length > 50); }
+  }
+});
+test('step totals come from the vendored RosaryState, never from literals', () => {
+  assert.equal(stepCount('en'), 80);
+  assert.equal(stepCount('id'), 81);
+  assert.equal(reference(position({ language: 'id', step: 3 })), 'luminous:3/81');
+  const sources = ['app/rosary-core.js', 'app/reader.js', 'bin/rosary-turn', ...readdirSync(new URL('../src', import.meta.url)).map(name => `src/${name}`)];
+  for (const path of sources) {
+    const literal = readFileSync(new URL(`../${path}`, import.meta.url), 'utf8').match(/\b(80|81)\b/);
+    assert.equal(literal, null, `${path} hardcodes the Rosary step total ${literal?.[0]}. Use stepCount(language) from app/rosary-core.js.`);
   }
 });
 test('full sequence has 53 Hail Marys, five decades, opening and concluding cross', () => {
