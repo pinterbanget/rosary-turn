@@ -24,6 +24,8 @@ const MIME = {
 
 // Only these directories are ever served.
 const STATIC = { '/': join(ROOT, 'app') };
+// The curtain hosts load /notch.html; it is the same page as /, which switches on its pathname.
+const PAGE_ALIASES = { '/': 'index.html', '/notch.html': 'index.html' };
 
 export function snapshot() {
   const agent = readJson('agent.json');
@@ -296,7 +298,7 @@ export function startServer({ port = DEFAULT_PORT, win = desktop, idleExit = tru
       // Static files
       const prefix = '/';
       const base = STATIC[prefix];
-      const rel = pathname === '/' ? 'index.html' : decodeURIComponent(pathname.slice(prefix.length));
+      const rel = PAGE_ALIASES[pathname] ?? decodeURIComponent(pathname.slice(prefix.length));
       const file = normalize(join(base, rel));
       const relFile = relative(base, file);
       if (relFile.startsWith('..') || isAbsolute(relFile) || !MIME[extname(file)]) return json(res, 404, { error: 'not found' });

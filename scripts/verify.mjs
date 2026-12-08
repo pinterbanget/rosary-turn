@@ -16,5 +16,4 @@ for (const mystery of MYSTERIES) for (const language of ['en', 'id']) {
   while (!state.isComplete()) { assert.ok(state.getCurrentPrayerText().length > 0); state.advance(); count++; }
   assert.equal(count, language === 'id' ? 81 : 80);
 }
-assert.equal(readFileSync(new URL('app/index.html', root), 'utf8'), readFileSync(new URL('app/notch.html', root), 'utf8'));
-console.log('OpenRosary source checksums, complete prayer sequences, and curtain entry verified.');
+console.log('OpenRosary source checksums and complete prayer sequences verified.');
