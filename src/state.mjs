@@ -65,7 +65,6 @@ export function applyHook(event, { agent: name = 'claude', session_id = null, ho
   const active = ['working', 'needs_you'].includes(agent.status);
   const sameSession = !session_id || !agent.session_id || agent.session_id === session_id;
   if (event === 'start') {
-    if (!readJson('config.json').enabled) return agent;
     const last_turn = active ? finishTurn(agent, true) : agent.last_turn;
     const position = ensureDailyPosition(now, { startTurn: true });
     agent = { status: 'working', agent: name, host, session_id, turn_started_at: now.toISOString(), turn_from: reference(position), prayers: 0, last_turn };
