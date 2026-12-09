@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test, beforeEach, after } from 'node:test';
-import { mkdtempSync, readFileSync, readdirSync, rmSync, cpSync } from 'node:fs';
+import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, cpSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { spawnSync } from 'node:child_process';
@@ -141,6 +141,7 @@ test('server serves offline reader on Windows paths and refuses bad writes', asy
     const get = path => fetch(app.url + path);
     const post = (path, data, headers = {}) => fetch(app.url + path, { method: 'POST', headers: { 'content-type': 'application/json', ...headers }, body: JSON.stringify(data) });
     assert.match(await (await get('')).text(), /OpenRosary/);
+    assert.equal(await (await get('notch.html')).text(), await (await get('')).text());
     assert.equal((await get('reader.js')).status, 200);
     assert.equal((await get('fonts/Geist.woff2')).status, 200);
     assert.equal((await get('%2e%2e%2fpackage.json')).status, 404);
@@ -175,7 +176,7 @@ test('both plugin manifests, CLI and hooks use the Rosary package', () => {
   const hooks = JSON.parse(read('hooks/hooks.json')).hooks;
   for (const event of ['UserPromptSubmit', 'PermissionRequest', 'PostToolUse', 'Stop']) assert.match(hooks[event][0].hooks[0].command, /bin\/rosary-turn/);
   assert.match(read('LICENSE'), /Copyright \(c\) 2026 Rizaldy/);
-  assert.equal(read('app/notch.html'), read('app/index.html'));
+  assert.equal(existsSync(new URL('../app/notch.html', import.meta.url)), false, 'app/notch.html was a hand-synced copy of app/index.html. The server serves /notch.html from index.html instead.');
 });
 test('live events follow hooks, report saved prayer and open only one reader', async () => {
   writeJson('config.json', { ...readJson('config.json'), autoOpen: true });

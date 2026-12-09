@@ -2,7 +2,7 @@
 version: 1
 slug: "app-reader-js"
 primary_target: "app/reader.js"
-related_targets: ["app/index.html", "app/notch.html", "app/openrosary.css", "app/reader.css"]
+related_targets: ["app/index.html", "app/openrosary.css", "app/reader.css"]
 ---
 
 # OpenRosary session reader

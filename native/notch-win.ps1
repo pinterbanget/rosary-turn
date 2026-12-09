@@ -2,7 +2,7 @@
 #
 # Windows has no notch, so the reader drops from the top-centre of the screen
 # like a curtain while your agent works and folds back up when the turn ends.
-# It is the same page as on macOS (app/notch.html, served by the local
+# It is the same page as on macOS (app/index.html served as /notch.html by the local
 # rosary-turn server), shown in a Microsoft Edge app window whose title bar and
 # frame are removed. Nothing is installed: Edge ships with Windows 10/11 and
 # PowerShell compiles the few Win32 calls below on the fly.

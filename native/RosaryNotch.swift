@@ -1,6 +1,6 @@
 // Rosary Turn · notch host (macOS 12+).
 //
-// A small AppKit shell around the reader's notch page (app/notch.html, served
+// A small AppKit shell around the reader's notch page (app/index.html, served as /notch.html
 // by the local rosary-turn server). It draws a black shape that sits exactly on
 // the MacBook notch, grows out of it like a curtain while your agent works and
 // folds back in when the turn ends. On a Mac without a notch the same shape
