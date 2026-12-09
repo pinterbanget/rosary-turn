@@ -60,7 +60,7 @@ export function focusApp(bundleId) {
 
 // Chrome ignores AppleScript's `minimized`, so instead of minimizing, the reader
 // window collapses in place to a small strip (and expands back). Windows are
-// found by URL, so an ordinary tab (or quran.allrize.tech) is never touched.
+// found by URL, so an ordinary tab is never touched.
 export const COMPACT = { width: 380, height: 112 };
 export const FULL = { width: 460, height: 740 };
 // Never restore anything bigger than this: the reader is a side window, not full screen.
