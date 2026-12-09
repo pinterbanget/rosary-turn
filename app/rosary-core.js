@@ -21,12 +21,13 @@ export function sequence(position) {
   return state;
 }
 
+export const stepCount = language => sequence({ mystery: MYSTERIES[0], language, prayerLanguage: language, step: 0 }).getMaxCount();
+
 export function validPosition(input) {
   if (!input || !MYSTERIES.includes(input.mystery) || !LANGUAGES.includes(input.language)) return null;
   if (!['en', 'id', 'la'].includes(input.prayerLanguage)) return null;
   if (input.prayerLanguage !== 'la' && input.prayerLanguage !== input.language) return null;
-  const max = input.language === 'id' ? 81 : 80;
-  if (!Number.isInteger(input.step) || input.step < 0 || input.step > max) return null;
+  if (!Number.isInteger(input.step) || input.step < 0 || input.step > stepCount(input.language)) return null;
   return { mystery: input.mystery, step: input.step, language: input.language, prayerLanguage: input.prayerLanguage };
 }
 
@@ -36,4 +37,4 @@ export function changeLanguage(position, language, latin = position.prayerLangua
   return { ...position, step: state.getTotalCount(), language, prayerLanguage: latin ? 'la' : language };
 }
 
-export const reference = p => `${p.mystery}:${p.step}/${p.language === 'id' ? 81 : 80}`;
+export const reference = p => `${p.mystery}:${p.step}/${stepCount(p.language)}`;
